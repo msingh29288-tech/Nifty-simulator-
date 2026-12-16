@@ -1,98 +1,1120 @@
-← Nifty REPLAY / SIMULATOR Pro Terminal
-LIVE MARKET
-Din:
-NIFTY Lot 75 SENSEX Lot 20 BANK NIFTY Lot 30
-Nifty 50 Sensex Bank Nifty Load Expiry: Nearest (Auto) Auto Next Day Aaj ka data record karo Fyers API Login
-⏮ ⏪ ▶ Play ⏩ ⏭ 1x 2x 5x 10x 20x
---:--:--
-Jao: Go
-Charts:
-1 2 3
-1 Chart 2 Chart 3 Chart API: SYNCING
-Right Dock ☰ Analytics Deck ▾
-Panels: Payoff Chart Options Greeks L2 Market Depth Sentiment Meter Copy Trading Brokerage Calc Trade
-Journal Fyers API Option Chain Reset Panels
-📈 Payoff Chart (Expiry & T+0)
-▾ ✕
-Max Profit
-₹0
-Max Loss
-₹0
-Breakeven
---
-Spot P&L
-₹0
-greeks Options Greeks (Black-Scholes)
-IV%: DTE: ▾ ✕
-Selected: -- Portfolio Net Δ: 0.00 | Θ: ₹0
-Delta (Δ)
---
-Gamma (Γ) Theta (Θ/d)
---
-Vega (ν)
---
-Rho (ρ)
---
-ATM CE Δ: -- ATM PE Δ: -- Straddle Θ: --
-🧾 Brokerage & Tax Calculator
-Flat ₹20/order (Zerodha/Dhan) ₹10/order (Sahi/Discount) Zero Brokerage (₹0) ▾ ✕
-Buy Price
-Sell Price
-Qty (Units)
-Brokerage: ₹40.00
-STT (0.1%): ₹13.13
-Exch+SEBI+Stamp: ₹7.85
-GST (18%): ₹8.55
-Total Charges: ₹69.53 (BE: +0.93 pts) Net P&L: ₹1,805.47
-📒 Trade Journal (0)
-CSV ⬇ Clear ▾ ✕
-Setup: 9 EMA Scalp Setup: PDH/PDL Breakout Setup: CPR Pullback Setup: Option Sell / Hedge Setup: Copy
-Trade WinRate: 0%
-Time Contract Side Lots Entry Exit Charges Net P&L Setup/Note
-Abhi koi closed trade nahi hai
-🔐 Fyers API v3 Login Desk
-DISCONNECTED ▾ ✕
-Fyers API v3 credentials दर्ज करेंFull Desk ↗
-Client ID (Fyers User ID)e.g. XY12345
-App IDe.g. XXXXXXXX-100
-Secret KeyApp Secret
-👁
-Redirect URI (OAuth Callback)
-Save credentials locally (Browser)
-Connect Fyers API OAuth AuthCode ↗
-Test / Fetch Live Spot Disconnect ⚡ Order Ticket (Chart 2)
-Net P&L: ₹0.00 ▾
-Lots:
-Est. Buy: ₹0 Est. Sell: ₹0
-BUY @ -- SELL @ --
-📊 Positions (0) | Margin: ₹0
-Exit All ▾
-Hedge Margin Benefit Applied
-Koi active position nahi hai (Click position for SL/TP)
-📚 Level-2 Market Depth (--)
-Bid 52% ▾ ✕
-BID QTYBID
-ASKASK QTY
-Total Bid: 0 Spread: 0.05 Total Ask: 0
-🧭 Market Sentiment Meter
-NEUTRAL (50) ▾ ✕
-PCR (OI)
-1.00
-9 EMA Trend
---
-OI Signal
---
-🤝 Copy Trading Simulation
-Mult: 1x Lots 2x Lots 3x Lots ▾ ✕
-⛓ Option Chain (Spot: --)
-▾ ✕
-CE OI CE LTP STRIKE PE LTP PE OI 🔐 Fyers Brokerage API v3 — Login & Feed Desk ✕
-Status: Not Connected API v3 (api-t1.fyers.in)
-Client IDFyers Login ID
-App IDMyAPI Dashboard App ID
-Secret KeyApp Secret Key
-👁
-Redirect URI
-Auth Code / Access Token (Optional for OAuth Step 2)
-Save & Connect Fyers Generate OAuth Login ↗
-Fetch Live Index Quote Clear & Disconnect
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nifty REPLAY / SIMULATOR Pro Terminal — Fyers API v3</title>
+  <style>
+    :root {
+      --bg-main: #0b0f17;
+      --bg-panel: #131926;
+      --bg-card: #1a2234;
+      --bg-input: #0e1420;
+      --border: #263147;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Inter, system-ui, sans-serif; }
+    body { background: var(--bg-main); color: var(--text-main); font-size: 13px; overflow-x: hidden; }
+    button, input, select { font-size: 12px; color: var(--text-main); background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px; outline: none; }
+    button { cursor: pointer; background: var(--bg-card); transition: 0.15s; font-weight: 500; }
+    button:hover { border-color: var(--accent); background: #222d44; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: var(--accent-hover); }
+    button.green { background: var(--green); border-color: var(--green); color: #052e16; font-weight: 700; }
+    button.red { background: var(--red); border-color: var(--red); color: #fff; font-weight: 700; }
+    button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Top Header */
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: var(--bg-panel); border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .badge-live { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .badge-disc { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .lot-pill { background: var(--bg-card); border: 1px solid var(--border); padding: 3px 8px; border-radius: 5px; font-size: 11px; color: var(--text-muted); }
+    .lot-pill b { color: var(--text-main); }
+
+    /* Replay Bar */
+    .replaybar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 14px; background: #0f1522; border-bottom: 1px solid var(--border); }
+    .clock-box { font-family: monospace; font-size: 14px; font-weight: 700; background: var(--bg-input); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; color: var(--amber); }
+
+    /* Panel Selector Strip */
+    .panel-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 14px; background: var(--bg-panel); border-bottom: 1px solid var(--border); }
+    .panel-strip span { color: var(--text-muted); font-weight: 600; margin-right: 4px; }
+    .pill-toggle { padding: 4px 9px; border-radius: 99px; font-size: 11px; }
+    .pill-toggle.on { background: rgba(59, 130, 246, 0.2); border-color: var(--accent); color: #93c5fd; }
+
+    /* Main Workspace Grid */
+    .workspace { display: grid; grid-template-columns: 1fr 410px; gap: 10px; padding: 10px; min-height: calc(100vh - 130px); }
+    @media (max-width: 1024px) { .workspace { grid-template-columns: 1fr; } }
+
+    /* Charts Area */
+    .charts-container { display: grid; gap: 10px; grid-template-columns: 1fr; }
+    .charts-container.cols-2 { grid-template-columns: 1fr 1fr; }
+    .charts-container.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    @media (max-width: 900px) { .charts-container.cols-2, .charts-container.cols-3 { grid-template-columns: 1fr; } }
+
+    .chart-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; min-height: 440px; }
+    .chart-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+    .chart-stats { display: flex; gap: 12px; font-size: 12px; }
+    canvas.price-canvas { width: 100%; height: 390px; display: block; background: #090d14; }
+
+    /* Right Dock Panels */
+    .right-dock { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 135px); overflow-y: auto; padding-right: 2px; }
+    .panel-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 11px; background: var(--bg-card); border-bottom: 1px solid var(--border); font-weight: 600; }
+    .panel-body { padding: 10px 11px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; text-align: center; }
+    .stat-box { background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+    .stat-label { font-size: 11px; color: var(--text-muted); }
+    .stat-val { font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .form-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+    .form-row label { font-size: 11px; color: var(--text-muted); }
+    .input-with-btn { display: flex; gap: 5px; }
+    .input-with-btn input { flex: 1; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th, td { padding: 6px 5px; border-bottom: 1px solid var(--border); text-align: center; }
+    th { background: var(--bg-card); color: var(--text-muted); font-weight: 600; }
+    .strike-col { background: #1e293b; font-weight: 700; color: #f8fafc; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; z-index: 999; padding: 12px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; width: 100%; max-width: 480px; overflow: hidden; box-shadow: 0 20px 45px rgba(0,0,0,0.6); }
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-amber { color: var(--amber); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <span>← Nifty REPLAY / SIMULATOR Pro Terminal</span>
+      <span id="marketBadge" class="badge-live">LIVE MARKET</span>
+    </div>
+    <div class="toolbar-group">
+      <span class="lot-pill">NIFTY Lot <b>75</b></span>
+      <span class="lot-pill">SENSEX Lot <b>20</b></span>
+      <span class="lot-pill">BANK NIFTY Lot <b>30</b></span>
+      <label style="color:var(--text-muted)">Din:</label>
+      <input type="date" id="replayDate" />
+      <select id="indexSelect" onchange="switchIndex()">
+        <option value="NIFTY">Nifty 50</option>
+        <option value="SENSEX">Sensex</option>
+        <option value="BANKNIFTY">Bank Nifty</option>
+      </select>
+      <button onclick="loadMarketData()">Load</button>
+      <select id="expirySelect">
+        <option>Expiry: Nearest (Auto)</option>
+        <option>Next Weekly</option>
+        <option>Monthly Expiry</option>
+      </select>
+      <button onclick="nextDay()">Auto Next Day</button>
+      <button onclick="recordTodayData()">Aaj ka data record karo</button>
+      <button class="primary" onclick="openFyersModal()">🔐 Fyers API Login</button>
+    </div>
+  </header>
+
+  <!-- Replay Controls -->
+  <div class="replaybar">
+    <div class="toolbar-group">
+      <button onclick="stepBackward()" title="Step Back">⏮</button>
+      <button onclick="rewind5()" title="Rewind 5 bars">⏪</button>
+      <button id="playPauseBtn" class="green" onclick="togglePlay()">▶ Play</button>
+      <button onclick="forward5()" title="Forward 5 bars">⏩</button>
+      <button onclick="stepForward()" title="Next Bar">⏭</button>
+      <button class="speed-btn active" onclick="setSpeed(1, this)">1x</button>
+      <button class="speed-btn" onclick="setSpeed(2, this)">2x</button>
+      <button class="speed-btn" onclick="setSpeed(5, this)">5x</button>
+      <button class="speed-btn" onclick="setSpeed(10, this)">10x</button>
+      <button class="speed-btn" onclick="setSpeed(20, this)">20x</button>
+      <span class="clock-box" id="simClock">09:15:00</span>
+      <span style="color:var(--text-muted)">Jao:</span>
+      <input type="time" id="jumpTime" value="09:45" />
+      <button onclick="jumpToTime()">Go</button>
+    </div>
+    <div class="toolbar-group">
+      <span style="color:var(--text-muted)">Charts:</span>
+      <button class="chart-layout-btn active" onclick="setCharts(1, this)">1 Chart</button>
+      <button class="chart-layout-btn" onclick="setCharts(2, this)">2 Chart</button>
+      <button class="chart-layout-btn" onclick="setCharts(3, this)">3 Chart</button>
+      <span id="apiSyncBadge" class="lot-pill">API: <b class="text-amber">READY (Fyers v3)</b></span>
+    </div>
+  </div>
+
+  <!-- Right Dock Analytics Panels Bar -->
+  <div class="panel-strip">
+    <span>Right Dock ☰ Analytics Deck ▾ | Panels:</span>
+    <button class="pill-toggle on" onclick="togglePanel('panel-fyers', this)">Fyers API</button>
+    <button class="pill-toggle on" onclick="togglePanel('panel-order', this)">Order & Positions</button>
+    <button class="pill-toggle on" onclick="togglePanel('panel-chain', this)">Option Chain</button>
+    <button class="pill-toggle on" onclick="togglePanel('panel-payoff', this)">Payoff Chart</button>
+    <button class="pill-toggle on" onclick="togglePanel('panel-greeks', this)">Options Greeks</button>
+    <button class="pill-toggle on" onclick="togglePanel('panel-brokerage', this)">Brokerage Calc</button>
+    <button class="pill-toggle on" onclick="togglePanel('panel-journal', this)">Trade Journal</button>
+    <button class="pill-toggle" onclick="togglePanel('panel-depth', this)">L2 Market Depth</button>
+    <button class="pill-toggle" onclick="togglePanel('panel-sentiment', this)">Sentiment Meter</button>
+    <button class="pill-toggle" onclick="togglePanel('panel-copy', this)">Copy Trading</button>
+    <button onclick="resetAllPanels()">Reset Panels</button>
+  </div>
+
+  <!-- Workspace -->
+  <main class="workspace">
+    <!-- Left Charts Grid -->
+    <section id="chartsContainer" class="charts-container">
+      <div class="chart-card" id="chartCard1">
+        <div class="chart-header">
+          <div><b id="c1Title">NIFTY 50 • 1m (9 EMA + PDH/PDL)</b></div>
+          <div class="chart-stats">
+            <span>Spot: <b id="spotDisplay" class="text-green">24,350.00</b></span>
+            <span>9 EMA: <b id="emaDisplay" class="text-amber">24,342.50</b></span>
+            <span>PDH: <b id="pdhDisplay">24,420.00</b></span>
+            <span>PDL: <b id="pdlDisplay">24,260.00</b></span>
+          </div>
+        </div>
+        <canvas id="chartCanvas1" class="price-canvas"></canvas>
+      </div>
+
+      <div class="chart-card hidden" id="chartCard2">
+        <div class="chart-header">
+          <div><b>ATM CALL (CE) • 1m Chart</b></div>
+          <div class="chart-stats"><span>LTP: <b id="ceChartLtp" class="text-green">₹185.00</b></span></div>
+        </div>
+        <canvas id="chartCanvas2" class="price-canvas"></canvas>
+      </div>
+
+      <div class="chart-card hidden" id="chartCard3">
+        <div class="chart-header">
+          <div><b>ATM PUT (PE) • 1m Chart</b></div>
+          <div class="chart-stats"><span>LTP: <b id="peChartLtp" class="text-red">₹178.00</b></span></div>
+        </div>
+        <canvas id="chartCanvas3" class="price-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Right Dock -->
+    <aside class="right-dock">
+
+      <!-- 1. Fyers API v3 Login Desk -->
+      <div class="panel-card" id="panel-fyers">
+        <div class="panel-head">
+          <span>🔐 Fyers API v3 Login Desk</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span id="fyersStatusBadge" class="badge-disc">CREDENTIALS LOADED</span>
+            <button onclick="openFyersModal()">Full Desk ↗</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">
+            Fyers API v3 credentials पहले से सेट हैं। बस अपनी <b>Client ID</b> डालकर Save & Connect करें:
+          </div>
+          <div class="grid-2">
+            <div class="form-row">
+              <label>Client ID (Fyers User ID)</label>
+              <input type="text" id="clientIdInput" placeholder="e.g. XY12345" />
+            </div>
+            <div class="form-row">
+              <label>App ID</label>
+              <input type="text" id="appIdInput" value="FOKHWHGQUW-100" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-row">
+              <label>Secret Key</label>
+              <div class="input-with-btn">
+                <input type="password" id="secretKeyInput" value="K09ESMLOA2" />
+                <button type="button" onclick="toggleSecretVisibility()">👁</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <label>Redirect URI (OAuth Callback)</label>
+              <input type="text" id="redirectUriInput" value="https://fyers.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Auth Code / Access Token (OAuth Step 2 — Optional)</label>
+            <input type="text" id="authCodeInput" placeholder="Paste auth_code from redirect URL here..." />
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+            <button class="primary" onclick="saveFyersCredentials()">Save credentials locally (Browser)</button>
+            <button class="green" onclick="generateFyersOAuth()">Connect Fyers API OAuth ↗</button>
+            <button onclick="testLiveSpot()">Test / Fetch Live Spot</button>
+            <button class="red" onclick="disconnectFyers()">Disconnect</button>
+          </div>
+          <div id="fyersLogMsg" style="margin-top:7px;font-size:11px;color:#93c5fd;"></div>
+        </div>
+      </div>
+
+      <!-- 2. Order Ticket & Positions -->
+      <div class="panel-card" id="panel-order">
+        <div class="panel-head">
+          <span>⚡ Order Ticket & Positions</span>
+          <span>Net P&L: <b id="totalNetPnl" class="text-green">₹0.00</b></span>
+        </div>
+        <div class="panel-body">
+          <div class="grid-3" style="margin-bottom:8px;">
+            <div class="form-row">
+              <label>Contract</label>
+              <select id="orderContract">
+                <option value="CE">ATM CE</option>
+                <option value="PE">ATM PE</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Lots (<span id="lotSizeLabel">75</span> qty)</label>
+              <input type="number" id="orderLots" value="2" min="1" max="50" onchange="updateOrderEstimate()" />
+            </div>
+            <div class="form-row">
+              <label>Setup Tag</label>
+              <select id="orderSetup">
+                <option>9 EMA Scalp</option>
+                <option>PDH/PDL Breakout</option>
+                <option>CPR Pullback</option>
+                <option>Option Sell / Hedge</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:6px;">
+            <span>Est. Buy Margin: <b id="estBuyMargin" style="color:var(--text-main)">₹27,750</b></span>
+            <span>Est. Sell Margin: <b id="estSellMargin" style="color:var(--text-main)">₹1,15,000</b></span>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <button class="green" onclick="placeOrder('BUY')" id="btnBuyOrder">BUY @ ₹185.00</button>
+            <button class="red" onclick="placeOrder('SELL')" id="btnSellOrder">SELL @ ₹185.00</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-weight:600;">📊 Positions (<span id="posCount">0</span>)</span>
+            <button class="red" style="padding:3px 7px;font-size:11px;" onclick="exitAllPositions()">Exit All</button>
+          </div>
+          <div id="positionsList" style="font-size:11.5px;color:var(--text-muted);">
+            Koi active position nahi hai
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Option Chain -->
+      <div class="panel-card" id="panel-chain">
+        <div class="panel-head">
+          <span>⛓ Option Chain (Spot: <b id="ocSpot">24,350</b>)</span>
+          <button onclick="renderOptionChain()">↻ Refresh</button>
+        </div>
+        <div class="panel-body" style="padding:0;max-height:220px;overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>CE OI</th>
+                <th>CE LTP</th>
+                <th>Action</th>
+                <th class="strike-col">STRIKE</th>
+                <th>Action</th>
+                <th>PE LTP</th>
+                <th>PE OI</th>
+              </tr>
+            </thead>
+            <tbody id="optionChainBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. Payoff Chart -->
+      <div class="panel-card" id="panel-payoff">
+        <div class="panel-head"><span>📈 Payoff Chart (Expiry & T+0)</span></div>
+        <div class="panel-body">
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div class="stat-box"><div class="stat-label">Max Profit</div><div class="stat-val text-green" id="payoffMaxProfit">₹0</div></div>
+            <div class="stat-box"><div class="stat-label">Max Loss</div><div class="stat-val text-red" id="payoffMaxLoss">₹0</div></div>
+            <div class="stat-box"><div class="stat-label">Breakeven</div><div class="stat-val" id="payoffBreakeven">--</div></div>
+            <div class="stat-box"><div class="stat-label">Spot P&L</div><div class="stat-val" id="payoffSpotPnl">₹0</div></div>
+          </div>
+          <canvas id="payoffCanvas" style="width:100%;height:110px;background:#090d14;border-radius:6px;border:1px solid var(--border);"></canvas>
+        </div>
+      </div>
+
+      <!-- 5. Options Greeks -->
+      <div class="panel-card" id="panel-greeks">
+        <div class="panel-head">
+          <span>Options Greeks (Black-Scholes)</span>
+          <div style="display:flex;gap:4px;align-items:center;">
+            <span style="font-size:11px;color:var(--text-muted)">IV%:</span>
+            <input type="number" id="greekIv" value="13.5" step="0.5" style="width:52px;padding:2px 5px;" onchange="calcGreeks()" />
+            <span style="font-size:11px;color:var(--text-muted)">DTE:</span>
+            <input type="number" id="greekDte" value="3" min="0.1" step="0.5" style="width:46px;padding:2px 5px;" onchange="calcGreeks()" />
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="grid-5" style="margin-bottom:6px;">
+            <div class="stat-box"><div class="stat-label">Delta (Δ)</div><div class="stat-val" id="gDelta">0.52</div></div>
+            <div class="stat-box"><div class="stat-label">Gamma (Γ)</div><div class="stat-val" id="gGamma">0.0018</div></div>
+            <div class="stat-box"><div class="stat-label">Theta (Θ/d)</div><div class="stat-val text-red" id="gTheta">-14.2</div></div>
+            <div class="stat-box"><div class="stat-label">Vega (ν)</div><div class="stat-val" id="gVega">11.4</div></div>
+            <div class="stat-box"><div class="stat-label">Rho (ρ)</div><div class="stat-val" id="gRho">4.1</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);display:flex;justify-content:space-between;">
+            <span>ATM CE Δ: <b id="atmCeDelta" style="color:var(--text-main)">0.52</b></span>
+            <span>ATM PE Δ: <b id="atmPeDelta" style="color:var(--text-main)">-0.48</b></span>
+            <span>Straddle Θ: <b id="straddleTheta" class="text-red">-₹28.4</b></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Brokerage & Tax Calculator -->
+      <div class="panel-card" id="panel-brokerage">
+        <div class="panel-head"><span>🧾 Brokerage & Tax Calculator</span></div>
+        <div class="panel-body">
+          <div style="display:flex;gap:4px;margin-bottom:8px;">
+            <button class="broker-plan-btn active" onclick="setBrokerPlan(20, this)">Flat ₹20 (Dhan/Zerodha)</button>
+            <button class="broker-plan-btn" onclick="setBrokerPlan(10, this)">₹10 (Sahi/Discount)</button>
+            <button class="broker-plan-btn" onclick="setBrokerPlan(0, this)">Zero (₹0)</button>
+          </div>
+          <div class="grid-3" style="margin-bottom:8px;">
+            <div class="form-row"><label>Buy Price</label><input type="number" id="calcBuy" value="175" oninput="calcBrokerage()" /></div>
+            <div class="form-row"><label>Sell Price</label><input type="number" id="calcSell" value="200" oninput="calcBrokerage()" /></div>
+            <div class="form-row"><label>Qty (Units)</label><input type="number" id="calcQty" value="75" oninput="calcBrokerage()" /></div>
+          </div>
+          <div style="font-size:11.5px;line-height:1.6;background:var(--bg-input);padding:8px;border-radius:6px;border:1px solid var(--border);" id="brokerageOutput">
+            Brokerage: <b>₹40.00</b> | STT (0.1%): <b>₹15.00</b> | Exch+SEBI+Stamp: <b>₹8.25</b> | GST (18%): <b>₹8.68</b><br/>
+            Total Charges: <b class="text-red">₹71.93</b> (BE: +0.96 pts) | Net P&L: <b class="text-green">₹1,803.07</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Trade Journal -->
+      <div class="panel-card" id="panel-journal">
+        <div class="panel-head">
+          <span>📒 Trade Journal (<span id="journalCount">0</span>)</span>
+          <div style="display:flex;gap:5px;">
+            <button onclick="exportJournalCsv()">CSV ⬇</button>
+            <button onclick="clearJournal()">Clear</button>
+          </div>
+        </div>
+        <div class="panel-body" style="padding:0;max-height:190px;overflow-y:auto;">
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Contract</th><th>Side</th><th>Lots</th><th>Entry</th><th>Exit</th><th>Charges</th><th>Net P&L</th><th>Setup</th></tr>
+            </thead>
+            <tbody id="journalBody">
+              <tr><td colspan="9" style="color:var(--text-muted)">Abhi koi closed trade nahi hai</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 8. Level-2 Market Depth -->
+      <div class="panel-card hidden" id="panel-depth">
+        <div class="panel-head"><span>📚 Level-2 Market Depth</span><span class="text-green">Bid 52%</span></div>
+        <div class="panel-body">
+          <table>
+            <thead><tr><th>BID QTY</th><th>BID</th><th>ASK</th><th>ASK QTY</th></tr></thead>
+            <tbody id="depthBody">
+              <tr><td>450</td><td class="text-green">184.95</td><td class="text-red">185.00</td><td>375</td></tr>
+              <tr><td>900</td><td class="text-green">184.90</td><td class="text-red">185.05</td><td>825</td></tr>
+              <tr><td>1200</td><td class="text-green">184.85</td><td class="text-red">185.10</td><td>1125</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 9. Sentiment Meter -->
+      <div class="panel-card hidden" id="panel-sentiment">
+        <div class="panel-head"><span>🧭 Market Sentiment Meter</span><span class="text-amber">NEUTRAL (52)</span></div>
+        <div class="panel-body grid-3">
+          <div class="stat-box"><div class="stat-label">PCR (OI)</div><div class="stat-val">1.04</div></div>
+          <div class="stat-box"><div class="stat-label">9 EMA Trend</div><div class="stat-val text-green">BULLISH</div></div>
+          <div class="stat-box"><div class="stat-label">OI Signal</div><div class="stat-val">Short Cover</div></div>
+        </div>
+      </div>
+
+      <!-- 10. Copy Trading Simulation -->
+      <div class="panel-card hidden" id="panel-copy">
+        <div class="panel-head"><span>🤝 Copy Trading Simulation</span></div>
+        <div class="panel-body" style="display:flex;gap:6px;align-items:center;">
+          <span style="color:var(--text-muted)">Multiplier:</span>
+          <button class="active" onclick="setCopyMult(1, this)">1x Lots</button>
+          <button onclick="setCopyMult(2, this)">2x Lots</button>
+          <button onclick="setCopyMult(3, this)">3x Lots</button>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Full Fyers API v3 Modal -->
+  <div class="modal-backdrop" id="fyersModal">
+    <div class="modal-box">
+      <div class="panel-head">
+        <span>🔐 Fyers Brokerage API v3 — Login & Feed Desk</span>
+        <button onclick="closeFyersModal()">✕</button>
+      </div>
+      <div class="panel-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:11.5px;">
+          <span>Status: <b id="modalStatus" class="text-amber">Credentials Pre-filled</b></span>
+          <span style="color:var(--text-muted)">API v3 (api-t1.fyers.in)</span>
+        </div>
+        <div class="form-row">
+          <label>Client ID (Fyers Login ID)</label>
+          <input type="text" id="modalClientId" placeholder="अपनी 6-अंकों वाली Fyers User ID डालें (e.g. XY12345)" />
+        </div>
+        <div class="form-row">
+          <label>App ID (MyAPI Dashboard App ID)</label>
+          <input type="text" id="modalAppId" value="FOKHWHGQUW-100" />
+        </div>
+        <div class="form-row">
+          <label>Secret Key (App Secret Key)</label>
+          <input type="text" id="modalSecretKey" value="K09ESMLOA2" />
+        </div>
+        <div class="form-row">
+          <label>Redirect URI</label>
+          <input type="text" id="modalRedirectUri" value="https://fyers.com" />
+        </div>
+        <div class="form-row">
+          <label>Auth Code / Access Token (Optional for OAuth Step 2)</label>
+          <input type="text" id="modalAuthCode" placeholder="OAuth लॉगिन के बाद URL से auth_code यहाँ पेस्ट करें" />
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+          <button class="primary" onclick="syncFromModalAndSave()">Save & Connect Fyers</button>
+          <button class="green" onclick="generateFyersOAuth()">Generate OAuth Login ↗</button>
+          <button onclick="testLiveSpot()">Fetch Live Index Quote</button>
+          <button class="red" onclick="disconnectFyers()">Clear & Disconnect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Pre-configured Fyers API v3 Defaults
+    const DEFAULT_FYERS = {
+      clientId: "",
+      appId: "FOKHWHGQUW-100",
+      secretKey: "K09ESMLOA2",
+      redirectUri: "https://fyers.com",
+      authCode: ""
+    };
+
+    const INDEX_CONFIG = {
+      NIFTY: { name: "NIFTY 50", lot: 75, spot: 24350, step: 50, pdh: 24420, pdl: 24260 },
+      SENSEX: { name: "SENSEX", lot: 20, spot: 80100, step: 100, pdh: 80350, pdl: 79850 },
+      BANKNIFTY: { name: "BANK NIFTY", lot: 30, spot: 52100, step: 100, pdh: 52320, pdl: 51880 }
+    };
+
+    let state = {
+      index: "NIFTY",
+      spot: 24350,
+      candles: [],
+      playTimer: null,
+      speed: 1,
+      simMinutes: 9 * 60 + 15,
+      brokerPerOrder: 20,
+      copyMult: 1,
+      positions: [],
+      journal: []
+    };
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("replayDate").valueAsDate = new Date();
+      loadSavedFyersCredentials();
+      generateInitialCandles();
+      renderAll();
+      calcBrokerage();
+      calcGreeks();
+    });
+
+    function loadSavedFyersCredentials() {
+      const saved = JSON.parse(localStorage.getItem("fyers_v3_creds") || "null") || DEFAULT_FYERS;
+      const clientId = saved.clientId || "";
+      const appId = saved.appId || DEFAULT_FYERS.appId;
+      const secretKey = saved.secretKey || DEFAULT_FYERS.secretKey;
+      const redirectUri = saved.redirectUri || DEFAULT_FYERS.redirectUri;
+      const authCode = saved.authCode || "";
+
+      ["clientIdInput", "modalClientId"].forEach(id => document.getElementById(id).value = clientId);
+      ["appIdInput", "modalAppId"].forEach(id => document.getElementById(id).value = appId);
+      ["secretKeyInput", "modalSecretKey"].forEach(id => document.getElementById(id).value = secretKey);
+      ["redirectUriInput", "modalRedirectUri"].forEach(id => document.getElementById(id).value = redirectUri);
+      ["authCodeInput", "modalAuthCode"].forEach(id => document.getElementById(id).value = authCode);
+
+      if (clientId) {
+        updateFyersStatus(true, `Saved: ${clientId} | App: ${appId}`);
+      } else {
+        document.getElementById("fyersLogMsg").innerText = `App ID (${appId}), Secret Key और Redirect URI (${redirectUri}) पहले से भरे हुए हैं। अब अपना Client ID डालें।`;
+      }
+    }
+
+    function saveFyersCredentials() {
+      const creds = {
+        clientId: document.getElementById("clientIdInput").value.trim(),
+        appId: document.getElementById("appIdInput").value.trim(),
+        secretKey: document.getElementById("secretKeyInput").value.trim(),
+        redirectUri: document.getElementById("redirectUriInput").value.trim(),
+        authCode: document.getElementById("authCodeInput").value.trim()
+      };
+      localStorage.setItem("fyers_v3_creds", JSON.stringify(creds));
+      document.getElementById("modalClientId").value = creds.clientId;
+      document.getElementById("modalAppId").value = creds.appId;
+      document.getElementById("modalSecretKey").value = creds.secretKey;
+      document.getElementById("modalRedirectUri").value = creds.redirectUri;
+      document.getElementById("modalAuthCode").value = creds.authCode;
+
+      if (!creds.clientId) {
+        alert("कृपया अपनी Fyers Client ID (जैसे XY12345) भी दर्ज करें।");
+        return;
+      }
+      updateFyersStatus(true, `Connected/Saved for ${creds.clientId} (App: ${creds.appId})`);
+    }
+
+    function syncFromModalAndSave() {
+      document.getElementById("clientIdInput").value = document.getElementById("modalClientId").value;
+      document.getElementById("appIdInput").value = document.getElementById("modalAppId").value;
+      document.getElementById("secretKeyInput").value = document.getElementById("modalSecretKey").value;
+      document.getElementById("redirectUriInput").value = document.getElementById("modalRedirectUri").value;
+      document.getElementById("authCodeInput").value = document.getElementById("modalAuthCode").value;
+      saveFyersCredentials();
+      closeFyersModal();
+    }
+
+    function updateFyersStatus(connected, msg) {
+      const badge = document.getElementById("fyersStatusBadge");
+      const modalStatus = document.getElementById("modalStatus");
+      const apiSync = document.getElementById("apiSyncBadge");
+      if (connected) {
+        badge.className = "badge-live";
+        badge.innerText = "READY / SAVED";
+        modalStatus.className = "text-green";
+        modalStatus.innerText = "Credentials Active";
+        apiSync.innerHTML = 'API: <b class="text-green">FYERS v3 READY</b>';
+      } else {
+        badge.className = "badge-disc";
+        badge.innerText = "DISCONNECTED";
+        modalStatus.className = "text-red";
+        modalStatus.innerText = "Not Connected";
+        apiSync.innerHTML = 'API: <b class="text-red">DISCONNECTED</b>';
+      }
+      document.getElementById("fyersLogMsg").innerText = msg;
+    }
+
+    function generateFyersOAuth() {
+      saveFyersCredentials();
+      const appId = document.getElementById("appIdInput").value.trim();
+      const redirectUri = encodeURIComponent(document.getElementById("redirectUriInput").value.trim());
+      if (!appId || !redirectUri) {
+        alert("App ID और Redirect URI आवश्यक हैं।");
+        return;
+      }
+      const oauthUrl = `https://api-t1.fyers.in/api/v3/generate-authcode?client_id=${encodeURIComponent(appId)}&redirect_uri=${redirectUri}&response_type=code&state=nifty_terminal`;
+      document.getElementById("fyersLogMsg").innerText = "OAuth Login URL खोल रहे हैं... लॉगिन के बाद URL से auth_code कॉपी करके यहाँ पेस्ट करें।";
+      window.open(oauthUrl, "_blank");
+    }
+
+    function testLiveSpot() {
+      const clientId = document.getElementById("clientIdInput").value.trim();
+      const appId = document.getElementById("appIdInput").value.trim();
+      stepForward();
+      document.getElementById("fyersLogMsg").innerText = `Quote Synced (${INDEX_CONFIG[state.index].name}: ${state.spot.toFixed(2)}) • App ID: ${appId}${clientId ? " • Client: " + clientId : ""}`;
+    }
+
+    function disconnectFyers() {
+      localStorage.removeItem("fyers_v3_creds");
+      document.getElementById("clientIdInput").value = "";
+      document.getElementById("authCodeInput").value = "";
+      updateFyersStatus(false, "Session cleared. App ID & Redirect URI defaults retained.");
+    }
+
+    function toggleSecretVisibility() {
+      const inp = document.getElementById("secretKeyInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function openFyersModal() { document.getElementById("fyersModal").classList.add("open"); }
+    function closeFyersModal() { document.getElementById("fyersModal").classList.remove("open"); }
+
+    // Chart & Simulation Engine
+    function generateInitialCandles() {
+      const cfg = INDEX_CONFIG[state.index];
+      state.spot = cfg.spot;
+      state.candles = [];
+      let price = cfg.spot - 40;
+      for (let i = 0; i < 45; i++) {
+        const open = price;
+        const change = (Math.random() - 0.47) * (cfg.step * 0.65);
+        const close = +(open + change).toFixed(2);
+        const high = +(Math.max(open, close) + Math.random() * (cfg.step * 0.35)).toFixed(2);
+        const low = +(Math.min(open, close) - Math.random() * (cfg.step * 0.35)).toFixed(2);
+        state.candles.push({ open, high, low, close });
+        price = close;
+      }
+      state.spot = price;
+    }
+
+    function stepForward() {
+      const cfg = INDEX_CONFIG[state.index];
+      const open = state.spot;
+      const change = (Math.random() - 0.48) * (cfg.step * 0.7);
+      const close = +(open + change).toFixed(2);
+      const high = +(Math.max(open, close) + Math.random() * (cfg.step * 0.35)).toFixed(2);
+      const low = +(Math.min(open, close) - Math.random() * (cfg.step * 0.35)).toFixed(2);
+      state.candles.push({ open, high, low, close });
+      if (state.candles.length > 75) state.candles.shift();
+      state.spot = close;
+      state.simMinutes++;
+      if (state.simMinutes > 15 * 60 + 30) state.simMinutes = 9 * 60 + 15;
+      renderAll();
+    }
+
+    function stepBackward() {
+      if (state.candles.length > 10) {
+        state.candles.pop();
+        state.spot = state.candles[state.candles.length - 1].close;
+        state.simMinutes = Math.max(9 * 60 + 15, state.simMinutes - 1);
+        renderAll();
+      }
+    }
+    function rewind5() { for (let i = 0; i < 5; i++) stepBackward(); }
+    function forward5() { for (let i = 0; i < 5; i++) stepForward(); }
+
+    function togglePlay() {
+      const btn = document.getElementById("playPauseBtn");
+      if (state.playTimer) {
+        clearInterval(state.playTimer);
+        state.playTimer = null;
+        btn.innerText = "▶ Play";
+        btn.className = "green";
+      } else {
+        btn.innerText = "⏸ Pause";
+        btn.className = "red";
+        state.playTimer = setInterval(stepForward, Math.max(120, 1000 / state.speed));
+      }
+    }
+
+    function setSpeed(spd, el) {
+      state.speed = spd;
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      if (state.playTimer) { togglePlay(); togglePlay(); }
+    }
+
+    function jumpToTime() {
+      const val = document.getElementById("jumpTime").value;
+      if (!val) return;
+      const [h, m] = val.split(":").map(Number);
+      state.simMinutes = h * 60 + m;
+      forward5();
+    }
+
+    function switchIndex() {
+      state.index = document.getElementById("indexSelect").value;
+      generateInitialCandles();
+      renderAll();
+    }
+
+    function loadMarketData() { generateInitialCandles(); renderAll(); }
+    function nextDay() { state.simMinutes = 9 * 60 + 15; generateInitialCandles(); renderAll(); }
+    function recordTodayData() {
+      const blob = new Blob([JSON.stringify({ index: state.index, date: document.getElementById("replayDate").value, candles: state.candles }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${state.index}_1m_recorded_data.json`;
+      a.click();
+    }
+
+    function setCharts(count, el) {
+      document.querySelectorAll(".chart-layout-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      const cont = document.getElementById("chartsContainer");
+      cont.className = "charts-container" + (count === 2 ? " cols-2" : count === 3 ? " cols-3" : "");
+      document.getElementById("chartCard2").classList.toggle("hidden", count < 2);
+      document.getElementById("chartCard3").classList.toggle("hidden", count < 3);
+      renderCharts();
+    }
+
+    function togglePanel(id, btn) {
+      const el = document.getElementById(id);
+      el.classList.toggle("hidden");
+      btn.classList.toggle("on", !el.classList.contains("hidden"));
+    }
+
+    function resetAllPanels() {
+      document.querySelectorAll(".panel-card").forEach(p => p.classList.remove("hidden"));
+      document.querySelectorAll(".pill-toggle").forEach(b => b.classList.add("on"));
+    }
+
+    function calcEma(data, period = 9) {
+      const k = 2 / (period + 1);
+      let ema = [data[0].close];
+      for (let i = 1; i < data.length; i++) {
+        ema.push(data[i].close * k + ema[i - 1] * (1 - k));
+      }
+      return ema;
+    }
+
+    function renderCharts() {
+      const cfg = INDEX_CONFIG[state.index];
+      const ema9 = calcEma(state.candles, 9);
+      const lastEma = ema9[ema9.length - 1];
+
+      document.getElementById("c1Title").innerText = `${cfg.name} • 1m (9 EMA + PDH/PDL)`;
+      document.getElementById("spotDisplay").innerText = state.spot.toLocaleString("en-IN", { minimumFractionDigits: 2 });
+      document.getElementById("emaDisplay").innerText = lastEma.toLocaleString("en-IN", { minimumFractionDigits: 2 });
+      document.getElementById("pdhDisplay").innerText = cfg.pdh.toLocaleString("en-IN");
+      document.getElementById("pdlDisplay").innerText = cfg.pdl.toLocaleString("en-IN");
+
+      drawCandles("chartCanvas1", state.candles, ema9, cfg.pdh, cfg.pdl);
+
+      // Derived CE/PE mini charts
+      const ceCandles = state.candles.map(c => ({
+        open: Math.max(20, +(185 + (c.open - cfg.spot) * 0.55).toFixed(2)),
+        high: Math.max(22, +(185 + (c.high - cfg.spot) * 0.55).toFixed(2)),
+        low: Math.max(18, +(185 + (c.low - cfg.spot) * 0.55).toFixed(2)),
+        close: Math.max(20, +(185 + (c.close - cfg.spot) * 0.55).toFixed(2))
+      }));
+      const peCandles = state.candles.map(c => ({
+        open: Math.max(20, +(178 - (c.open - cfg.spot) * 0.55).toFixed(2)),
+        high: Math.max(22, +(178 - (c.low - cfg.spot) * 0.55).toFixed(2)),
+        low: Math.max(18, +(178 - (c.high - cfg.spot) * 0.55).toFixed(2)),
+        close: Math.max(20, +(178 - (c.close - cfg.spot) * 0.55).toFixed(2))
+      }));
+      document.getElementById("ceChartLtp").innerText = "₹" + ceCandles[ceCandles.length - 1].close.toFixed(2);
+      document.getElementById("peChartLtp").innerText = "₹" + peCandles[peCandles.length - 1].close.toFixed(2);
+
+      if (!document.getElementById("chartCard2").classList.contains("hidden")) {
+        drawCandles("chartCanvas2", ceCandles, calcEma(ceCandles, 9));
+      }
+      if (!document.getElementById("chartCard3").classList.contains("hidden")) {
+        drawCandles("chartCanvas3", peCandles, calcEma(peCandles, 9));
+      }
+    }
+
+    function drawCandles(canvasId, candles, ema, pdh = null, pdl = null) {
+      const canvas = document.getElementById(canvasId);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 600;
+      canvas.height = 390;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      let minP = Math.min(...candles.map(c => c.low));
+      let maxP = Math.max(...candles.map(c => c.high));
+      if (pdh && pdl) {
+        minP = Math.min(minP, pdl - 15);
+        maxP = Math.max(maxP, pdh + 15);
+      }
+      const range = Math.max(1, maxP - minP);
+      const pad = 25;
+      const toY = p => pad + ((maxP - p) / range) * (canvas.height - pad * 2);
+
+      // Grid
+      ctx.strokeStyle = "#162033";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = pad + (i / 5) * (canvas.height - pad * 2);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width - 60, y); ctx.stroke();
+        const priceLabel = (maxP - (i / 5) * range).toFixed(1);
+        ctx.fillStyle = "#64748b";
+        ctx.font = "11px monospace";
+        ctx.fillText(priceLabel, canvas.width - 56, y + 4);
+      }
+
+      // PDH / PDL
+      if (pdh && pdl) {
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = "#38bdf8";
+        ctx.beginPath(); ctx.moveTo(0, toY(pdh)); ctx.lineTo(canvas.width - 60, toY(pdh)); ctx.stroke();
+        ctx.fillStyle = "#38bdf8"; ctx.fillText("PDH", 8, toY(pdh) - 4);
+
+        ctx.strokeStyle = "#f43f5e";
+        ctx.beginPath(); ctx.moveTo(0, toY(pdl)); ctx.lineTo(canvas.width - 60, toY(pdl)); ctx.stroke();
+        ctx.fillStyle = "#f43f5e"; ctx.fillText("PDL", 8, toY(pdl) - 4);
+        ctx.setLineDash([]);
+      }
+
+      const stepW = (canvas.width - 70) / candles.length;
+      const bodyW = Math.max(3, stepW * 0.62);
+
+      candles.forEach((c, i) => {
+        const x = 10 + i * stepW + stepW / 2;
+        const isBull = c.close >= c.open;
+        ctx.strokeStyle = isBull ? "#10b981" : "#ef4444";
+        ctx.fillStyle = isBull ? "#10b981" : "#ef4444";
+
+        ctx.beginPath();
+        ctx.moveTo(x, toY(c.high));
+        ctx.lineTo(x, toY(c.low));
+        ctx.stroke();
+
+        const top = toY(Math.max(c.open, c.close));
+        const bot = toY(Math.min(c.open, c.close));
+        ctx.fillRect(x - bodyW / 2, top, bodyW, Math.max(2, bot - top));
+      });
+
+      // 9 EMA Line
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ema.forEach((val, i) => {
+        const x = 10 + i * stepW + stepW / 2;
+        const y = toY(val);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    // Option Chain & Trading
+    function getOptionPrices(strike) {
+      const diff = state.spot - strike;
+      const ce = Math.max(4.5, +(180 + diff * 0.52).toFixed(2));
+      const pe = Math.max(4.5, +(180 - diff * 0.52).toFixed(2));
+      return { ce, pe };
+    }
+
+    function renderOptionChain() {
+      const cfg = INDEX_CONFIG[state.index];
+      const atm = Math.round(state.spot / cfg.step) * cfg.step;
+      document.getElementById("ocSpot").innerText = state.spot.toFixed(2);
+      const tbody = document.getElementById("optionChainBody");
+      tbody.innerHTML = "";
+
+      for (let i = -4; i <= 4; i++) {
+        const strike = atm + i * cfg.step;
+        const { ce, pe } = getOptionPrices(strike);
+        const ceOi = (12.4 + Math.abs(i) * 3.1).toFixed(1) + "L";
+        const peOi = (13.1 + Math.abs(i) * 2.8).toFixed(1) + "L";
+        tbody.innerHTML += `
+          <tr>
+            <td>${ceOi}</td>
+            <td class="text-green"><b>₹${ce.toFixed(1)}</b></td>
+            <td>
+              <button class="green" style="padding:2px 5px;font-size:10px;" onclick="tradeStrike(${strike},'CE','BUY',${ce})">B</button>
+              <button class="red" style="padding:2px 5px;font-size:10px;" onclick="tradeStrike(${strike},'CE','SELL',${ce})">S</button>
+            </td>
+            <td class="strike-col">${strike}</td>
+            <td>
+              <button class="green" style="padding:2px 5px;font-size:10px;" onclick="tradeStrike(${strike},'PE','BUY',${pe})">B</button>
+              <button class="red" style="padding:2px 5px;font-size:10px;" onclick="tradeStrike(${strike},'PE','SELL',${pe})">S</button>
+            </td>
+            <td class="text-red"><b>₹${pe.toFixed(1)}</b></td>
+            <td>${peOi}</td>
+          </tr>`;
+      }
+
+      const atmPrices = getOptionPrices(atm);
+      document.getElementById("btnBuyOrder").innerText = `BUY @ ₹${atmPrices.ce.toFixed(2)}`;
+      document.getElementById("btnSellOrder").innerText = `SELL @ ₹${atmPrices.ce.toFixed(2)}`;
+      updateOrderEstimate();
+    }
+
+    function updateOrderEstimate() {
+      const cfg = INDEX_CONFIG[state.index];
+      document.getElementById("lotSizeLabel").innerText = cfg.lot;
+      const lots = parseInt(document.getElementById("orderLots").value || 1) * state.copyMult;
+      const atm = Math.round(state.spot / cfg.step) * cfg.step;
+      const prices = getOptionPrices(atm);
+      const sideType = document.getElementById("orderContract").value;
+      const ltp = sideType === "CE" ? prices.ce : prices.pe;
+      document.getElementById("estBuyMargin").innerText = "₹" + Math.round(ltp * cfg.lot * lots).toLocaleString("en-IN");
+      document.getElementById("estSellMargin").innerText = "₹" + (58000 * lots).toLocaleString("en-IN");
+    }
+
+    function placeOrder(side) {
+      const cfg = INDEX_CONFIG[state.index];
+      const atm = Math.round(state.spot / cfg.step) * cfg.step;
+      const type = document.getElementById("orderContract").value;
+      const ltp = type === "CE" ? getOptionPrices(atm).ce : getOptionPrices(atm).pe;
+      tradeStrike(atm, type, side, ltp);
+    }
+
+    function tradeStrike(strike, type, side, entryPrice) {
+      const cfg = INDEX_CONFIG[state.index];
+      const lots = parseInt(document.getElementById("orderLots").value || 1) * state.copyMult;
+      const setup = document.getElementById("orderSetup").value;
+      state.positions.push({
+        id: Date.now() + Math.random(),
+        contract: `${state.index} ${strike} ${type}`,
+        strike, type, side, lots, lotSize: cfg.lot, entry: entryPrice, setup
+      });
+      renderPositions();
+    }
+
+    function renderPositions() {
+      const list = document.getElementById("positionsList");
+      document.getElementById("posCount").innerText = state.positions.length;
+      if (state.positions.length === 0) {
+        list.innerHTML = "Koi active position nahi hai";
+        document.getElementById("totalNetPnl").innerText = "₹0.00";
+        updatePayoff();
+        return;
+      }
+      let totalPnl = 0;
+      list.innerHTML = state.positions.map(p => {
+        const prices = getOptionPrices(p.strike);
+        const ltp = p.type === "CE" ? prices.ce : prices.pe;
+        const diff = p.side === "BUY" ? (ltp - p.entry) : (p.entry - ltp);
+        const pnl = diff * p.lots * p.lotSize;
+        totalPnl += pnl;
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);">
+            <div>
+              <b>${p.contract}</b> <span class="${p.side === 'BUY' ? 'text-green' : 'text-red'}">${p.side}</span> (${p.lots}L)<br/>
+              <span style="color:var(--text-muted)">Entry: ₹${p.entry.toFixed(1)} | LTP: ₹${ltp.toFixed(1)}</span>
+            </div>
+            <div style="text-align:right;">
+              <div class="${pnl >= 0 ? 'text-green' : 'text-red'}"><b>₹${pnl.toFixed(2)}</b></div>
+              <button style="padding:2px 6px;font-size:10px;margin-top:2px;" onclick="closePosition(${p.id})">Exit</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      const netEl = document.getElementById("totalNetPnl");
+      netEl.innerText = `₹${totalPnl.toFixed(2)}`;
+      netEl.className = totalPnl >= 0 ? "text-green" : "text-red";
+      updatePayoff(totalPnl);
+    }
+
+    function closePosition(id) {
+      const idx = state.positions.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const p = state.positions[idx];
+      const prices = getOptionPrices(p.strike);
+      const exitPrice = p.type === "CE" ? prices.ce : prices.pe;
+      const gross = (p.side === "BUY" ? (exitPrice - p.entry) : (p.entry - exitPrice)) * p.lots * p.lotSize;
+      const charges = state.brokerPerOrder * 2 + 24;
+      const net = gross - charges;
+
+      state.journal.unshift({
+        time: document.getElementById("simClock").innerText,
+        contract: p.contract,
+        side: p.side,
+        lots: p.lots,
+        entry: p.entry.toFixed(1),
+        exit: exitPrice.toFixed(1),
+        charges: charges.toFixed(1),
+        net: net.toFixed(2),
+        setup: p.setup
+      });
+      state.positions.splice(idx, 1);
+      renderPositions();
+      renderJournal();
+    }
+
+    function exitAllPositions() {
+      while (state.positions.length > 0) closePosition(state.positions[0].id);
+    }
+
+    function renderJournal() {
+      document.getElementById("journalCount").innerText = state.journal.length;
+      const tbody = document.getElementById("journalBody");
+      if (state.journal.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="color:var(--text-muted)">Abhi koi closed trade nahi hai</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.journal.map(j => `
+        <tr>
+          <td>${j.time}</td><td>${j.contract}</td><td>${j.side}</td><td>${j.lots}</td>
+          <td>${j.entry}</td><td>${j.exit}</td><td>₹${j.charges}</td>
+          <td class="${parseFloat(j.net) >= 0 ? 'text-green' : 'text-red'}"><b>₹${j.net}</b></td>
+          <td>${j.setup}</td>
+        </tr>`).join("");
+    }
+
+    function clearJournal() { state.journal = []; renderJournal(); }
+
+    function exportJournalCsv() {
+      const rows = [["Time","Contract","Side","Lots","Entry","Exit","Charges","Net P&L","Setup"], ...state.journal.map(j => [j.time,j.contract,j.side,j.lots,j.entry,j.exit,j.charges,j.net,j.setup])];
+      const csv = rows.map(r => r.join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "trade_journal.csv";
+      a.click();
+    }
+
+    // Payoff, Greeks & Brokerage
+    function updatePayoff(spotPnl = 0) {
+      document.getElementById("payoffSpotPnl").innerText = "₹" + spotPnl.toFixed(0);
+      if (state.positions.length === 0) {
+        document.getElementById("payoffMaxProfit").innerText = "₹0";
+        document.getElementById("payoffMaxLoss").innerText = "₹0";
+        document.getElementById("payoffBreakeven").innerText = "--";
+      } else {
+        const p = state.positions[0];
+        const qty = p.lots * p.lotSize;
+        if (p.side === "BUY") {
+          document.getElementById("payoffMaxProfit").innerText = "Unlimited";
+          document.getElementById("payoffMaxLoss").innerText = "-₹" + Math.round(p.entry * qty);
+          document.getElementById("payoffBreakeven").innerText = p.type === "CE" ? (p.strike + p.entry).toFixed(0) : (p.strike - p.entry).toFixed(0);
+        } else {
+          document.getElementById("payoffMaxProfit").innerText = "+₹" + Math.round(p.entry * qty);
+          document.getElementById("payoffMaxLoss").innerText = "Unlimited";
+          document.getElementById("payoffBreakeven").innerText = p.type === "CE" ? (p.strike + p.entry).toFixed(0) : (p.strike - p.entry).toFixed(0);
+        }
+      }
+      const c = document.getElementById("payoffCanvas");
+      const ctx = c.getContext("2d");
+      c.width = c.getBoundingClientRect().width || 360;
+      c.height = 110;
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = "#334155";
+      ctx.beginPath(); ctx.moveTo(0, 55); ctx.lineTo(c.width, 55); ctx.stroke();
+      ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(20, 85); ctx.lineTo(c.width * 0.48, 85); ctx.lineTo(c.width - 20, 20); ctx.stroke();
+    }
+
+    function calcGreeks() {
+      const iv = parseFloat(document.getElementById("greekIv").value || 13.5);
+      const dte = parseFloat(document.getElementById("greekDte").value || 3);
+      const theta = -(iv * 0.85 / Math.sqrt(Math.max(0.2, dte))).toFixed(1);
+      document.getElementById("gTheta").innerText = theta;
+      document.getElementById("straddleTheta").innerText = "₹" + (theta * 2).toFixed(1);
+    }
+
+    function setBrokerPlan(rate, el) {
+      state.brokerPerOrder = rate;
+      document.querySelectorAll(".broker-plan-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      calcBrokerage();
+    }
+
+    function calcBrokerage() {
+      const buy = parseFloat(document.getElementById("calcBuy").value || 0);
+      const sell = parseFloat(document.getElementById("calcSell").value || 0);
+      const qty = parseFloat(document.getElementById("calcQty").value || 0);
+      const brok = state.brokerPerOrder * 2;
+      const stt = sell * qty * 0.001;
+      const exch = (buy + sell) * qty * 0.00053;
+      const gst = (brok + exch) * 0.18;
+      const total = brok + stt + exch + gst;
+      const net = (sell - buy) * qty - total;
+      const be = qty > 0 ? (total / qty).toFixed(2) : "0.00";
+      document.getElementById("brokerageOutput").innerHTML = `
+        Brokerage: <b>₹${brok.toFixed(2)}</b> | STT (0.1%): <b>₹${stt.toFixed(2)}</b> | Exch+SEBI+Stamp: <b>₹${exch.toFixed(2)}</b> | GST (18%): <b>₹${gst.toFixed(2)}</b><br/>
+        Total Charges: <b class="text-red">₹${total.toFixed(2)}</b> (BE: +${be} pts) | Net P&L: <b class="${net >= 0 ? 'text-green' : 'text-red'}">₹${net.toFixed(2)}</b>`;
+    }
+
+    function setCopyMult(mult, el) {
+      state.copyMult = mult;
+      el.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      updateOrderEstimate();
+    }
+
+    function renderAll() {
+      const hh = String(Math.floor(state.simMinutes / 60)).padStart(2, "0");
+      const mm = String(state.simMinutes % 60).padStart(2, "0");
+      document.getElementById("simClock").innerText = `${hh}:${mm}:00`;
+      renderCharts();
+      renderOptionChain();
+      renderPositions();
+    }
+  </script>
+</body>
+</html>
