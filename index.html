@@ -1,160 +1,98 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nifty Trading Simulator</title>
-  <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #131722; color: #d1d4dc; display: flex; flex-direction: column; height: 100vh; }
-    header { background: #1e222d; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a2e39; }
-    .price-box { font-size: 18px; font-weight: bold; color: #26a69a; }
-    .pnl-box { font-size: 15px; font-weight: bold; }
-    #chart { flex: 1; width: 100%; }
-    .controls { background: #1e222d; padding: 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; border-top: 1px solid #2a2e39; }
-    button { padding: 12px; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; color: white; cursor: pointer; }
-    .btn-buy { background: #089981; }
-    .btn-sell { background: #f23645; }
-    .btn-exit { background: #434651; }
-    .status-bar { background: #181c27; padding: 8px 16px; font-size: 13px; color: #787b86; display: flex; justify-content: space-between; }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div>
-      <div style="font-size: 14px; color: #787b86;">NIFTY 50 (1m Sim)</div>
-      <div class="price-box" id="livePrice">24500.00</div>
-    </div>
-    <div style="text-align: right;">
-      <div style="font-size: 13px; color: #787b86;">Total P&L (75 Qty)</div>
-      <div class="pnl-box" id="pnlDisplay">₹0.00</div>
-    </div>
-  </header>
-
-  <div class="status-bar">
-    <span id="posStatus">Position: No Open Trade</span>
-    <span id="entryDisplay">Entry: --</span>
-  </div>
-
-  <div id="chart"></div>
-
-  <div class="controls">
-    <button class="btn-buy" onclick="openTrade('BUY')">BUY CE</button>
-    <button class="btn-sell" onclick="openTrade('SELL')">SELL PE</button>
-    <button class="btn-exit" onclick="closeTrade()">EXIT ALL</button>
-  </div>
-
-  <script>
-    const chartContainer = document.getElementById('chart');
-    const chart = LightweightCharts.createChart(chartContainer, {
-      layout: { background: { color: '#131722' }, textColor: '#d1d4dc' },
-      grid: { vertLines: { color: '#1e222d' }, horzLines: { color: '#1e222d' } },
-      crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
-      timeScale: { timeVisible: true, secondsVisible: false }
-    });
-
-    const candleSeries = chart.addCandlestickSeries({
-      upColor: '#089981', downColor: '#f23645',
-      borderVisible: false, wickUpColor: '#089981', wickDownColor: '#f23645'
-    });
-
-    // Initial historical candles
-    let lastClose = 24500;
-    let currentTime = Math.floor(Date.now() / 1000) - (60 * 60);
-    const initialData = [];
-
-    for (let i = 0; i < 60; i++) {
-      let open = lastClose;
-      let change = (Math.random() - 0.48) * 18;
-      let close = Number((open + change).toFixed(2));
-      let high = Number((Math.max(open, close) + Math.random() * 8).toFixed(2));
-      let low = Number((Math.min(open, close) - Math.random() * 8).toFixed(2));
-      initialData.push({ time: currentTime, open, high, low, close });
-      lastClose = close;
-      currentTime += 60;
-    }
-    candleSeries.setData(initialData);
-
-    // Live tick simulation variables
-    let activeCandle = {
-      time: currentTime,
-      open: lastClose,
-      high: lastClose,
-      low: lastClose,
-      close: lastClose
-    };
-    let tickCount = 0;
-    const lotSize = 75;
-    let position = null; // { type: 'BUY' | 'SELL', entry: number }
-    let realizedPnl = 0;
-
-    function updateUI() {
-      const priceEl = document.getElementById('livePrice');
-      priceEl.textContent = activeCandle.close.toFixed(2);
-      priceEl.style.color = activeCandle.close >= activeCandle.open ? '#089981' : '#f23645';
-
-      let unrealized = 0;
-      if (position) {
-        unrealized = position.type === 'BUY'
-          ? (activeCandle.close - position.entry) * lotSize
-          : (position.entry - activeCandle.close) * lotSize;
-      }
-
-      const totalPnl = realizedPnl + unrealized;
-      const pnlEl = document.getElementById('pnlDisplay');
-      pnlEl.textContent = `₹${totalPnl.toFixed(2)}`;
-      pnlEl.style.color = totalPnl >= 0 ? '#089981' : '#f23645';
-    }
-
-    function openTrade(type) {
-      if (position) closeTrade();
-      position = { type: type, entry: activeCandle.close };
-      document.getElementById('posStatus').textContent = `Position: ${type} (75 Qty)`;
-      document.getElementById('entryDisplay').textContent = `Entry: ${position.entry.toFixed(2)}`;
-      updateUI();
-    }
-
-    function closeTrade() {
-      if (!position) return;
-      const pnl = position.type === 'BUY'
-        ? (activeCandle.close - position.entry) * lotSize
-        : (position.entry - activeCandle.close) * lotSize;
-      realizedPnl += pnl;
-      position = null;
-      document.getElementById('posStatus').textContent = 'Position: No Open Trade';
-      document.getElementById('entryDisplay').textContent = 'Entry: --';
-      updateUI();
-    }
-
-    // Simulate 1 tick per second (15 ticks = 1 candle for fast testing)
-    setInterval(() => {
-      const move = (Math.random() - 0.5) * 6;
-      activeCandle.close = Number((activeCandle.close + move).toFixed(2));
-      if (activeCandle.close > activeCandle.high) activeCandle.high = activeCandle.close;
-      if (activeCandle.close < activeCandle.low) activeCandle.low = activeCandle.close;
-
-      candleSeries.update(activeCandle);
-      updateUI();
-
-      tickCount++;
-      if (tickCount >= 15) {
-        tickCount = 0;
-        currentTime += 60;
-        activeCandle = {
-          time: currentTime,
-          open: activeCandle.close,
-          high: activeCandle.close,
-          low: activeCandle.close,
-          close: activeCandle.close
-        };
-      }
-    }, 1000);
-
-    window.addEventListener('resize', () => {
-      chart.applyOptions({ width: chartContainer.clientWidth, height: chartContainer.clientHeight });
-    });
-  </script>
-</body>
-</html>
+← Nifty REPLAY / SIMULATOR Pro Terminal
+LIVE MARKET
+Din:
+NIFTY Lot 75 SENSEX Lot 20 BANK NIFTY Lot 30
+Nifty 50 Sensex Bank Nifty Load Expiry: Nearest (Auto) Auto Next Day Aaj ka data record karo Fyers API Login
+⏮ ⏪ ▶ Play ⏩ ⏭ 1x 2x 5x 10x 20x
+--:--:--
+Jao: Go
+Charts:
+1 2 3
+1 Chart 2 Chart 3 Chart API: SYNCING
+Right Dock ☰ Analytics Deck ▾
+Panels: Payoff Chart Options Greeks L2 Market Depth Sentiment Meter Copy Trading Brokerage Calc Trade
+Journal Fyers API Option Chain Reset Panels
+📈 Payoff Chart (Expiry & T+0)
+▾ ✕
+Max Profit
+₹0
+Max Loss
+₹0
+Breakeven
+--
+Spot P&L
+₹0
+greeks Options Greeks (Black-Scholes)
+IV%: DTE: ▾ ✕
+Selected: -- Portfolio Net Δ: 0.00 | Θ: ₹0
+Delta (Δ)
+--
+Gamma (Γ) Theta (Θ/d)
+--
+Vega (ν)
+--
+Rho (ρ)
+--
+ATM CE Δ: -- ATM PE Δ: -- Straddle Θ: --
+🧾 Brokerage & Tax Calculator
+Flat ₹20/order (Zerodha/Dhan) ₹10/order (Sahi/Discount) Zero Brokerage (₹0) ▾ ✕
+Buy Price
+Sell Price
+Qty (Units)
+Brokerage: ₹40.00
+STT (0.1%): ₹13.13
+Exch+SEBI+Stamp: ₹7.85
+GST (18%): ₹8.55
+Total Charges: ₹69.53 (BE: +0.93 pts) Net P&L: ₹1,805.47
+📒 Trade Journal (0)
+CSV ⬇ Clear ▾ ✕
+Setup: 9 EMA Scalp Setup: PDH/PDL Breakout Setup: CPR Pullback Setup: Option Sell / Hedge Setup: Copy
+Trade WinRate: 0%
+Time Contract Side Lots Entry Exit Charges Net P&L Setup/Note
+Abhi koi closed trade nahi hai
+🔐 Fyers API v3 Login Desk
+DISCONNECTED ▾ ✕
+Fyers API v3 credentials दर्ज करेंFull Desk ↗
+Client ID (Fyers User ID)e.g. XY12345
+App IDe.g. XXXXXXXX-100
+Secret KeyApp Secret
+👁
+Redirect URI (OAuth Callback)
+Save credentials locally (Browser)
+Connect Fyers API OAuth AuthCode ↗
+Test / Fetch Live Spot Disconnect ⚡ Order Ticket (Chart 2)
+Net P&L: ₹0.00 ▾
+Lots:
+Est. Buy: ₹0 Est. Sell: ₹0
+BUY @ -- SELL @ --
+📊 Positions (0) | Margin: ₹0
+Exit All ▾
+Hedge Margin Benefit Applied
+Koi active position nahi hai (Click position for SL/TP)
+📚 Level-2 Market Depth (--)
+Bid 52% ▾ ✕
+BID QTYBID
+ASKASK QTY
+Total Bid: 0 Spread: 0.05 Total Ask: 0
+🧭 Market Sentiment Meter
+NEUTRAL (50) ▾ ✕
+PCR (OI)
+1.00
+9 EMA Trend
+--
+OI Signal
+--
+🤝 Copy Trading Simulation
+Mult: 1x Lots 2x Lots 3x Lots ▾ ✕
+⛓ Option Chain (Spot: --)
+▾ ✕
+CE OI CE LTP STRIKE PE LTP PE OI 🔐 Fyers Brokerage API v3 — Login & Feed Desk ✕
+Status: Not Connected API v3 (api-t1.fyers.in)
+Client IDFyers Login ID
+App IDMyAPI Dashboard App ID
+Secret KeyApp Secret Key
+👁
+Redirect URI
+Auth Code / Access Token (Optional for OAuth Step 2)
+Save & Connect Fyers Generate OAuth Login ↗
+Fetch Live Index Quote Clear & Disconnect
